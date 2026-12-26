@@ -6,7 +6,7 @@
 
 BookScan Desktop 是一个离线桌面网页工具。把照片和静态 PDF 放在同一份任务里，可以拆分对开照片、调整裁框、旋转、排序，再按需分卷下载。界面为中文。
 
-1. 下载 [BookScan-Desktop.html](dist/BookScan-Desktop.html) 的原始文件，在桌面 Chrome 中打开。无需服务器或账号。
+1. 下载 [BookScan-Desktop.html](dist/BookScan-Desktop.html) 的原始文件，并一并下载 [NOTICE.txt](dist/NOTICE.txt) 保留第三方版权及许可声明。在桌面 Chrome 中打开 HTML 即可，无需服务器或账号。再分发时请随附 NOTICE.txt。
 2. 导入 JPEG、PNG、受支持的 HEIC/HEIF 或静态 PDF。对开照片请核对书脊、阅读方向及页序。已有 PDF 整页复制，不新增 OCR。
 3. 选择照片质量和分卷方式。生成后逐卷点击下载，等浏览器完成并检查文件，再确认保存。确认按钮仅更新任务状态。
 
@@ -18,7 +18,7 @@ BookScan Desktop 是一个离线桌面网页工具。把照片和静态 PDF 放�
 
 BookScan Desktop is an offline browser tool with a Chinese interface. Combine photographs and static PDFs, split photographed spreads, crop, rotate, reorder and download a PDF in one or more volumes.
 
-1. Download the raw [BookScan-Desktop.html](dist/BookScan-Desktop.html) file and open it in desktop Chrome. No server or account is required.
+1. Download the raw [BookScan-Desktop.html](dist/BookScan-Desktop.html) file together with [NOTICE.txt](dist/NOTICE.txt), which contains third-party copyright and license notices. Open the HTML in desktop Chrome; no server or account is required. Include NOTICE.txt when redistributing the HTML.
 2. Import JPEG, PNG, supported HEIC/HEIF files or static PDFs. Check the seam and reading order. Existing PDF pages are copied whole. The app adds no OCR.
 3. Choose quality and volume settings. Download each volume and check the saved file before confirming. Confirmation only updates task status.
 
