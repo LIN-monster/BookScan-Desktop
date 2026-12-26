@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@HASH' blob:; worker-src blob:; connect-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; font-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BookScan Studio Desktop</title><style>@CSS</style>
+<header><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#155e52"/><path d="M7 9l10 3v16L7 25zm22 0-10 3v16l10-3z" fill="#fffceb"/><path d="M23 7v11l3-2 3 2V7" fill="#f39450"/></svg>
+<strong>BookScan Studio</strong><small>DESKTOP　0.1.2</small><i></i><span class="badge">●　本地离线</span><button id="about">使用说明</button><button id="clear" hidden>清空任务</button></header>
+<input type="file" id="files" accept=".jpg,.jpeg,.png,.heic,.heif,.pdf" multiple hidden>
+<main id="home">
+<div class="intro"><small>BOOKSCAN　 /　 01　 导入</small><h1>把书页整理成 PDF</h1><p>批量拆分双页照片，调整页序，按需分卷保存。</p></div>
+<section id="drop">
+<svg width="218" height="142" viewBox="0 0 218 142" fill="none" aria-hidden="true">
+<g transform="rotate(-9 94 68)"><rect x="28" y="20" width="150" height="104" rx="6" fill="#b8d5c9" stroke="#357166"/></g>
+<g transform="rotate(6 116 76)"><rect x="41" y="20" width="149" height="104" rx="5" fill="#22695a"/>
+<path d="M46 14Q83 8 115 22Q151 8 185 14V114Q151 108 115 120Q83 108 46 114Z" fill="#fffdf6" stroke="#26695e"/>
+<path d="M115 22V120M57 66H101M57 75H101M57 84H92M127 40H173M127 49H173M127 58H160M127 76H173M127 85H173M127 94H156" stroke="#93afa4" stroke-width="2"/>
+<path d="M57 33H100V57H57Z" fill="#f4d5ac"/><path d="M57 57L72 41L84 51L90 45L100 57" fill="#db874a"/><path d="M151 14V34L157 29L163 34V13" fill="#e57838"/></g>
+<path d="M12 36V9H39M179 9H206V36M12 107V133H39M179 133H206V107" stroke="#307566" stroke-width="2.5" stroke-linecap="round"/></svg>
+<h2>拖放照片或 PDF 到这里</h2><p>JPG、PNG、HEIC/HEIF（本机解码）和静态 PDF</p>
+<button class="primary pick">＋　选择本机文件</button>
+<label>照片导入方式 <select id="mode"><option value="mixed">混合 · 逐张设置</option><option value="one">全部单页</option><option value="two">全部双页 · 居中拆分</option></select></label>
+</section>
+<footer>文件只在当前窗口处理，不会上传或修改原件。关闭或刷新即丢弃任务。已下载文件保留在你选择的目录。</footer>
+</main>
+<main id="desk" hidden>
+<aside><div class="row"><h3>源文件</h3><i></i><button class="pick">＋ 追加</button></div>
+<p class="privacy">关闭、刷新或取消即清空任务。点击下载后，文件保留在所选目录。</p><p id="stats"></p><select id="order"><option value="">调整排序…</option><option value="original">恢复导入顺序</option><option value="natural">文件名自然排序</option></select>
+<div id="sources"></div></aside>
+<section class="work"><div class="row"><h3 id="count"></h3><i></i><button id="all">全选</button><button id="rotate">↻ 旋转</button><button id="remove">删除</button><button id="undo">↶ 撤销</button></div>
+<div id="grid"></div><div class="row"><button id="prev">‹</button><span id="range"></span><button id="next">›</button><i></i>移到第 <input id="position" type="number" min="1" value="1"> 页<button id="move">移动</button></div></section>
+<aside class="settings">
+<h3>页面调整</h3><p id="selected"></p><button id="zoom">放大预览</button>
+<fieldset id="geometry">
+<label>照片 <select id="layout"><option value="one">单页</option><option value="two">双页</option></select></label>
+<label>阅读 <select id="direction"><option>LTR</option><option>RTL</option></select></label>
+<label>分割线 <input id="split" type="range" min="1" max="99" value="50"><output id="percent">50%</output></label>
+<div id="guide"><img id="original"><div id="box"></div><div id="line"></div></div>
+<details><summary>裁去边缘（%）</summary><div class="row" id="edges"></div></details>
+<div class="row"><button id="apply">应用到所选原片</button><button id="batch">全部照片</button></div>
+</fieldset>
+<hr><h3>导出 PDF</h3>
+<label>书名<input id="name" value="Book"></label>
+<label>照片质量<select id="quality"><option value="3" selected>自动优化 · 教材学习</option><option value="0">原像素 · 高质量 95%</option><option value="1">均衡 · 3000 px / 90%</option><option value="2">紧凑 · 2000 px / 80%</option></select></label>
+<label>照片纸张<select id="paper"><option>匹配比例 · 300 ppi</option><option>A4 · 完整留白</option></select></label>
+<label>分卷<select id="strategy"><option value="chat">ChatGPT · 450 MB</option><option value="gem">Gemini Notebook · 180 MB</option><option value="pages">固定页数</option><option value="bytes">自定义字节上限</option><option value="manual">连续页段</option></select></label>
+<input id="value" hidden>
+<label><input type="checkbox" id="low">低内存 · 缩小每卷照片批次</label>
+<p id="estimate"></p><button class="primary" id="export">生成并核验 PDF</button><p id="total"></p><p id="saveHint">点击「下载 PDF」才会下载。确认保存只记录状态，不会写入文件。</p><div id="volumes"></div><button hidden id="manifest">下载任务清单</button>
+</aside></main>
+<div id="status" hidden><span id="message" role="status"></span><i></i><button id="cancel">取消并清空</button><button id="dismiss">关闭</button></div>
+<dialog id="viewer"><button class="close">关闭 ×</button><img id="large"></dialog>
+<dialog id="help"><button class="close">关闭 ×</button><h2>使用 BookScan Studio</h2>
+<p>混合模式从单页开始。点击缩略图，按 ⌘ 或 Ctrl 多选。双击可放大。LTR 先左后右，RTL 先右后左。分割和裁框以转正后的原片为准，再应用旋转。重新拆页将重建所选原片的两侧和顺序，可撤销。追加文件会重置撤销记录。</p>
+<p>学习档对不缩放且不超过 200 万像素的纯黑白 PNG 使用无损编码，其他照片按 JPEG 编码，透明区域填白，不新增 OCR。PDF 仅复制静态整页，保留现有内容和潜在隐藏数据，不适合脱敏。复杂字体和图像可能无法预览，请复核原件与下载文件。</p>
+<p>1 MB = 1,000,000 字节。平台预设是建议值。按页数、手动分段也可能因内存保护继续分卷。每卷下载后请检查并确认，再生成下一卷。清单只记录页映射与状态，无法恢复原件。刷新、关闭或清空都会丢失当前任务。</p>
+<details><summary>许可与第三方声明</summary><pre>@NOTICE</pre></details></dialog>
+<script>@APP</script></html>
